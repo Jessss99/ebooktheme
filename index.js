@@ -10,6 +10,7 @@ const settings = () => {
     if (!['none', 'line', 'short', 'star', 'dot'].includes(s.div)) s.div = 'line';
     if (!['all', 'turn'].includes(s.at)) s.at = 'all';
     if (s.num === undefined) s.num = true;
+    if (s.mute === undefined) s.mute = true;
     return s;
 };
 const DIVS = [['none', '없음'], ['line', 'A · 가는 실선'], ['short', 'B · 짧은 가운데 선'], ['star', 'C · ＊ ＊ ＊ (장면 전환)'], ['dot', 'D · 여백 + 점']];
@@ -104,9 +105,30 @@ function mount() {
     return true;
 }
 
+/* 실리 테마에 넣어 둔 사용자 CSS(장식·이름표 등)를 이북 화면이 켜져 있는 동안만 꺼요. 끄면 그대로 돌아와요.
+   실리는 테마를 바꿀 때 같은 <style id="custom-style">의 내용만 갈아 끼워서, media 속성으로 꺼 두면 계속 유지돼요. */
+function muteThemeCss(mute) {
+    const el = document.getElementById('custom-style');
+    if (!el) return;
+    if (mute) {
+        if (el.dataset.ebkMuted !== '1') {
+            el.dataset.ebkMedia = el.getAttribute('media') ?? '';
+            el.dataset.ebkMuted = '1';
+        }
+        el.setAttribute('media', 'not all');
+    } else if (el.dataset.ebkMuted === '1') {
+        const m = el.dataset.ebkMedia;
+        if (m) el.setAttribute('media', m);
+        else el.removeAttribute('media');
+        delete el.dataset.ebkMuted;
+        delete el.dataset.ebkMedia;
+    }
+}
+
 function apply() {
     const st = settings();
     const on = st.enabled !== false;
+    muteThemeCss(on && st.mute);
     document.body.classList.toggle('ebk', on);
     if (on && st.num) document.body.dataset.ebkNum = '1';
     else delete document.body.dataset.ebkNum;
@@ -135,6 +157,7 @@ function settingsPanel() {
             <select id="ebk-div" class="text_pole">${DIVS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>
             <label for="ebk-at" style="display:block;margin-top:6px">구분선 넣는 곳</label>
             <select id="ebk-at" class="text_pole">${ATS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>
+            <label class="checkbox_label" style="margin-top:8px"><input type="checkbox" id="ebk-mute"><span>지금 실리 테마의 사용자 CSS(장식·이름표 등) 잠시 끄기 — 이북 화면이 켜져 있을 때만</span></label>
             <label class="checkbox_label" style="margin-top:8px"><input type="checkbox" id="ebk-num"><span>메시지 번호 보이기 (각 메시지 맨 아래 가운데에 작게)</span></label>
             <small style="display:block;margin-top:6px;opacity:.75">겉모양은 테마 「이북 · 비 오는 창」을 같이 고르면 시안 그대로예요.</small>
         </div></div>`;
@@ -143,6 +166,13 @@ function settingsPanel() {
     cb.checked = settings().enabled !== false;
     cb.addEventListener('change', () => {
         settings().enabled = cb.checked;
+        saveSettingsDebounced();
+        apply();
+    });
+    const mute = box.querySelector('#ebk-mute');
+    mute.checked = !!settings().mute;
+    mute.addEventListener('change', () => {
+        settings().mute = mute.checked;
         saveSettingsDebounced();
         apply();
     });
@@ -168,6 +198,9 @@ jQuery(() => {
     settings();
     settingsPanel();
     apply();
+    // 실리가 사용자 CSS를 나중에 만들 수도 있어서, 준비가 끝나면 한 번 더
+    if (event_types.APP_READY) eventSource.on(event_types.APP_READY, apply);
+    if (event_types.SETTINGS_UPDATED) eventSource.on(event_types.SETTINGS_UPDATED, () => muteThemeCss(settings().enabled !== false && settings().mute));
     eventSource.on(event_types.CHAT_CHANGED, () => {
         setUi(false);
         schedule();
