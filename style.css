@@ -2579,3 +2579,36 @@ body.ebk #sheld #chat .mes, body.ebk #sheld #chat .mes :is(.mes_block, .ch_name,
     background-image: none !important; border-image: none !important; outline: 0 !important;
 }
 body.ebk #sheld #chat .mes .mes_text { border: 0 !important; }
+
+/* ══════ 실리 화면 전체 (설정 창·메뉴·확장 목록·캐릭터 목록·팝업) ══════
+   실리 테마 색 변수를 body 단위로 덮어써서, 어떤 실리 테마를 쓰고 있어도 이북 종이 색으로 맞춰요. */
+body.ebk {
+    --SmartThemeBodyColor: #2f3438; --SmartThemeEmColor: #4c565d; --SmartThemeUnderlineColor: #2f3438; --SmartThemeQuoteColor: #4f5f6a;
+    --SmartThemeBlurTintColor: #eef0f1; --SmartThemeChatTintColor: transparent; --SmartThemeUserMesBlurTintColor: transparent; --SmartThemeBotMesBlurTintColor: transparent;
+    --SmartThemeShadowColor: transparent; --SmartThemeBorderColor: #d5dadd; --SmartThemeBlurStrength: 0px; --blurStrength: 0; --shadowWidth: 0;
+    --black30a: rgba(47, 52, 56, .06); --black50a: rgba(47, 52, 56, .10); --black70a: rgba(47, 52, 56, .16); --black90a: rgba(47, 52, 56, .22);
+    --white30a: rgba(255, 255, 255, .55); --white20a: rgba(255, 255, 255, .4); --white50a: rgba(255, 255, 255, .7);
+    --interactable-outline-color: #4f5f6a; --golden: #a07c3c; --active: #4f7a6a;
+    color: var(--SmartThemeBodyColor);
+}
+body.ebk * { text-shadow: none !important; }
+body.ebk { --SmartThemeCheckboxTickColor: #4f5f6a; --grey30a: rgba(47, 52, 56, .05); --grey5020a: rgba(47, 52, 56, .08); }
+/* 실리 기본 모양은 어두운 테마 기준(글자색으로 칸을 칠함)이라 밝은 종이에 맞게 다시 */
+body.ebk input[type="checkbox"] { background-color: #fff !important; border: 1px solid #b9c2c8 !important; outline: 0 !important; box-shadow: none !important; filter: none !important; }
+body.ebk input[type="range"] { background-color: #d3d9dc !important; box-shadow: none !important; filter: none !important; }
+body.ebk input[type="range"]::-webkit-slider-thumb { background: #fff !important; border: 2px solid #4f5f6a !important; }
+body.ebk input[type="range"]::-moz-range-thumb { background: #fff !important; border: 2px solid #4f5f6a !important; }
+body.ebk #extensions_settings .inline-drawer-toggle.inline-drawer-header,
+body.ebk #extensions_settings2 .inline-drawer-toggle.inline-drawer-header,
+body.ebk #user-settings-block h4, body.ebk .standoutHeader {
+    background: #e3e7e9 !important; background-image: none !important; border: 1px solid #d5dadd !important; border-radius: 6px !important; color: #2f3438 !important;
+}
+body.ebk .inline-drawer-icon, body.ebk .inline-drawer-header .fa-solid { color: #8e979d !important; }
+body.ebk .menu_button { background-color: #f6f7f8 !important; border: 1px solid #d5dadd !important; color: #2f3438 !important; filter: none !important; }
+body.ebk .menu_button:hover { background-color: #e9ecee !important; }
+body.ebk .text_pole, body.ebk textarea.text_pole, body.ebk select.text_pole, body.ebk select { background-color: #fff !important; border: 1px solid #d5dadd !important; color: #2f3438 !important; }
+body.ebk .drawer-content, body.ebk #right-nav-panel, body.ebk #left-nav-panel, body.ebk .popup, body.ebk dialog.popup {
+    background-color: #eef0f1 !important; backdrop-filter: none !important; border-color: #d5dadd !important; box-shadow: 0 6px 24px rgba(47, 52, 56, .12) !important;
+}
+body.ebk .popup .popup-button-ok, body.ebk .popup .menu_button_default { background-color: #4f5f6a !important; color: #f4f5f6 !important; border-color: #4f5f6a !important; }
+body.ebk a { color: #4f5f6a; }
