@@ -1,0 +1,48 @@
+/* 이북 테마 확장 — 읽기 화면/탭 메뉴, 맨 위 제목·맨 아래 쪽수, 진행 바, 메시지 구분선.
+   겉모양(종이색·명조·말풍선 없애기)은 테마 「이북 · 비 오는 창」(.json)이 맡아요. 둘을 같이 쓰면 시안 그대로예요.
+   body.ebk = 확장 켜짐, body.ebk-ui = 화면을 탭해서 메뉴가 열린 상태 */
+
+/* 읽기 화면: 채팅 칸을 화면 끝까지 */
+body.ebk #sheld { top: 0 !important; height: 100vh !important; height: 100dvh !important; max-height: 100dvh !important; }
+body.ebk #chat { padding-top: 34px !important; padding-bottom: 30px !important; }
+body.ebk.ebk-ui #chat { padding-top: calc(var(--topBarBlockSize) + 14px) !important; }
+
+/* 읽는 동안 숨기는 것: 메뉴줄, 입력창, 이름줄·버튼, 리롤 화살표 */
+body.ebk:not(.ebk-ui) #top-bar { transform: translateY(-110%); opacity: 0; pointer-events: none; }
+body.ebk:not(.ebk-ui) #top-settings-holder:not(:has(.openDrawer)) { transform: translateY(-110%); opacity: 0; pointer-events: none; }
+body.ebk:not(.ebk-ui) #form_sheld { display: none !important; }
+body.ebk:not(.ebk-ui) #chat .mes .ch_name, body.ebk #chat .mes .mesIDDisplay, body.ebk #chat .mes .mes_timer,
+body.ebk #chat .mes .tokenCounterDisplay { display: none !important; }
+body.ebk:not(.ebk-ui) #chat .swipe_left, body.ebk:not(.ebk-ui) #chat .swipeRightBlock { display: none !important; }
+
+/* 진행 바 (입력창 위) */
+#ebk-bar { display: none; }
+body.ebk #ebk-bar { display: flex; align-items: center; gap: 8px; font: 11px/1 system-ui, sans-serif; color: var(--ebk-sub, #8e979d); padding: 2px 2px 9px; }
+#ebk-bar i { flex: 1; height: 14px; position: relative; cursor: pointer; }
+#ebk-bar i::before { content: ""; position: absolute; left: 0; right: 0; top: 6px; height: 2px; border-radius: 2px; background: #cfd5d9; }
+#ebk-bar b { position: absolute; left: 0; top: 6px; height: 2px; border-radius: 2px; background: var(--ebk-accent, #4f5f6a); }
+
+/* 읽는 동안만: 맨 위 작은 제목, 맨 아래 쪽수 */
+#ebk-head, #ebk-foot { display: none; }
+body.ebk:not(.ebk-ui) #ebk-head, body.ebk:not(.ebk-ui) #ebk-foot {
+    display: block; position: absolute; left: 0; right: 0; z-index: 40; text-align: center; pointer-events: none;
+    font: 11px/1.2 system-ui, sans-serif; color: var(--ebk-sub, #8e979d); background: var(--ebk-paper, transparent);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 40px;
+}
+body.ebk #ebk-head { top: 0; height: 32px; line-height: 34px; }
+body.ebk #ebk-foot { bottom: 0; height: 28px; line-height: 26px; }
+
+/* ── 메시지 구분선 (확장 설정에서 고름) ──
+   data-ebk-div: none | line | short | star | dot,  data-ebk-at: all | turn(화자가 바뀔 때만) */
+body[data-ebk-div="line"][data-ebk-at="all"] #chat .mes + .mes .mes_block::before,
+body[data-ebk-div="line"][data-ebk-at="turn"] #chat .mes[is_user="true"] + .mes:not([is_user="true"]) .mes_block::before,
+body[data-ebk-div="line"][data-ebk-at="turn"] #chat .mes:not([is_user="true"]) + .mes[is_user="true"] .mes_block::before { content: ""; display: block; height: 1px; background: #cfd5d9; margin: .55em 0 .75em; }
+body[data-ebk-div="short"][data-ebk-at="all"] #chat .mes + .mes .mes_block::before,
+body[data-ebk-div="short"][data-ebk-at="turn"] #chat .mes[is_user="true"] + .mes:not([is_user="true"]) .mes_block::before,
+body[data-ebk-div="short"][data-ebk-at="turn"] #chat .mes:not([is_user="true"]) + .mes[is_user="true"] .mes_block::before { content: ""; display: block; width: 36px; height: 1px; background: #b9c2c8; margin: .8em auto .9em; }
+body[data-ebk-div="star"][data-ebk-at="all"] #chat .mes + .mes .mes_block::before,
+body[data-ebk-div="star"][data-ebk-at="turn"] #chat .mes[is_user="true"] + .mes:not([is_user="true"]) .mes_block::before,
+body[data-ebk-div="star"][data-ebk-at="turn"] #chat .mes:not([is_user="true"]) + .mes[is_user="true"] .mes_block::before { content: "＊ ＊ ＊"; display: block; text-align: center; color: #9aa4aa; font-size: 12px; letter-spacing: .5em; text-indent: .5em; margin: .45em 0 .65em; }
+body[data-ebk-div="dot"][data-ebk-at="all"] #chat .mes + .mes .mes_block::before,
+body[data-ebk-div="dot"][data-ebk-at="turn"] #chat .mes[is_user="true"] + .mes:not([is_user="true"]) .mes_block::before,
+body[data-ebk-div="dot"][data-ebk-at="turn"] #chat .mes:not([is_user="true"]) + .mes[is_user="true"] .mes_block::before { content: "·"; display: block; text-align: center; color: #a9b2b8; font-size: 14px; line-height: 1; margin: .7em 0; }
