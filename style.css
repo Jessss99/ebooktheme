@@ -2612,3 +2612,10 @@ body.ebk .drawer-content, body.ebk #right-nav-panel, body.ebk #left-nav-panel, b
 }
 body.ebk .popup .popup-button-ok, body.ebk .popup .menu_button_default { background-color: #4f5f6a !important; color: #f4f5f6 !important; border-color: #4f5f6a !important; }
 body.ebk a { color: #4f5f6a; }
+
+/* 상단바 A · 얇은 툴바: 종이색 그대로, 작고 옅은 아이콘, 아래 가는 선 하나 */
+body.ebk { --topBarIconSize: calc(var(--mainFontSize) * .95); --topBarBlockPadding: calc(var(--mainFontSize) * .9); }
+body.ebk #top-bar { background: var(--ebk-paper) !important; border-bottom: 1px solid var(--ebk-line) !important; box-shadow: none !important; }
+body.ebk #top-settings-holder .drawer-icon { color: #6b757c !important; padding: 1px 2px; }
+body.ebk #top-settings-holder .drawer-icon.closedIcon { opacity: .85 !important; }
+body.ebk #top-settings-holder .drawer-icon.openIcon { color: #2f3438 !important; opacity: 1 !important; }
