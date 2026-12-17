@@ -9,6 +9,7 @@ const settings = () => {
     if (s.enabled === undefined) s.enabled = true;
     if (!['none', 'line', 'short', 'star', 'dot'].includes(s.div)) s.div = 'line';
     if (!['all', 'turn'].includes(s.at)) s.at = 'all';
+    if (s.num === undefined) s.num = true;
     return s;
 };
 const DIVS = [['none', '없음'], ['line', 'A · 가는 실선'], ['short', 'B · 짧은 가운데 선'], ['star', 'C · ＊ ＊ ＊ (장면 전환)'], ['dot', 'D · 여백 + 점']];
@@ -107,6 +108,8 @@ function apply() {
     const st = settings();
     const on = st.enabled !== false;
     document.body.classList.toggle('ebk', on);
+    if (on && st.num) document.body.dataset.ebkNum = '1';
+    else delete document.body.dataset.ebkNum;
     if (on && st.div !== 'none') {
         document.body.dataset.ebkDiv = st.div;
         document.body.dataset.ebkAt = st.at;
@@ -132,6 +135,7 @@ function settingsPanel() {
             <select id="ebk-div" class="text_pole">${DIVS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>
             <label for="ebk-at" style="display:block;margin-top:6px">구분선 넣는 곳</label>
             <select id="ebk-at" class="text_pole">${ATS.map(([v, l]) => `<option value="${v}">${l}</option>`).join('')}</select>
+            <label class="checkbox_label" style="margin-top:8px"><input type="checkbox" id="ebk-num"><span>메시지 번호 보이기 (각 메시지 맨 아래 가운데에 작게)</span></label>
             <small style="display:block;margin-top:6px;opacity:.75">겉모양은 테마 「이북 · 비 오는 창」을 같이 고르면 시안 그대로예요.</small>
         </div></div>`;
     host.append(box);
@@ -139,6 +143,13 @@ function settingsPanel() {
     cb.checked = settings().enabled !== false;
     cb.addEventListener('change', () => {
         settings().enabled = cb.checked;
+        saveSettingsDebounced();
+        apply();
+    });
+    const num = box.querySelector('#ebk-num');
+    num.checked = !!settings().num;
+    num.addEventListener('change', () => {
+        settings().num = num.checked;
         saveSettingsDebounced();
         apply();
     });

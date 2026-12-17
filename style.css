@@ -2566,3 +2566,10 @@ body[data-ebk-div="star"][data-ebk-at="turn"] #chat .mes:not([is_user="true"]) +
 body[data-ebk-div="dot"][data-ebk-at="all"] #chat .mes + .mes .mes_block::before,
 body[data-ebk-div="dot"][data-ebk-at="turn"] #chat .mes[is_user="true"] + .mes:not([is_user="true"]) .mes_block::before,
 body[data-ebk-div="dot"][data-ebk-at="turn"] #chat .mes:not([is_user="true"]) + .mes[is_user="true"] .mes_block::before { content: "·"; display: block; text-align: center; color: #a9b2b8; font-size: 14px; line-height: 1; margin: .7em 0; }
+
+/* 메시지 번호: 각 메시지 맨 아래 가운데에 작게 (확장 설정에서 끌 수 있어요). 실리 메시지 번호(#0부터)를 그대로 써요 */
+body.ebk[data-ebk-num] #chat .mes { flex-wrap: wrap; }
+body.ebk[data-ebk-num] #chat .mes::after {
+    content: "#" attr(mesid); flex: 0 0 100%; order: 99; display: block; text-align: center;
+    font: 10px/1 system-ui, sans-serif; color: var(--ebk-sub, #8e979d); opacity: .8; letter-spacing: .5px; margin: .15em 0 .55em;
+}
